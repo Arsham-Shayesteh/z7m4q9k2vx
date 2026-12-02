@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Arsham &amp; Ava ❤</title>
+<link rel="preload" href="Vazirmatn-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- قفل ورود -->
+<div class="gate" id="gate">
+  <div class="gate-card">
+    <div class="gate-icon">🔒</div>
+    <h2>یه جای خصوصیه</h2>
+    <p>برای دیدن، رمز رو وارد کن</p>
+    <input id="gateCode" type="tel" inputmode="numeric" maxlength="8" placeholder="رمز" autocomplete="off">
+    <button id="gateBtn">ورود</button>
+    <small id="gateErr"></small>
+  </div>
+</div>
+
+<!-- قلب‌های شناور -->
+<div class="hearts" aria-hidden="true">
+  <span>❤</span><span>💗</span><span>❤</span><span>💖</span><span>❤</span><span>💗</span>
+</div>
+
+<!-- کاور -->
+<header class="hero">
+  <div class="hero-inner">
+    <p class="hero-date">از ۸ خرداد ۱۴۰۳ تا همیشه</p>
+    <h1>خاطره ما</h1>
+    <p class="hero-sub">اینجا همه‌ی لحظه‌های قشنگمون رو نگه داشتم،<br>فقط برای تو و من</p>
+
+    <!-- شمارشگر زنده -->
+    <div class="counter" id="counter">
+      <div class="c-box"><b id="c-sec">۰</b><small>ثانیه</small></div>
+      <div class="c-box"><b id="c-min">۰</b><small>دقیقه</small></div>
+      <div class="c-box"><b id="c-hour">۰</b><small>ساعت</small></div>
+      <div class="c-box"><b id="c-day">۰</b><small>روز</small></div>
+      <div class="c-box gold"><b id="c-year">۰</b><small>سال</small></div>
+    </div>
+    <p class="counter-line" id="counterLine">...</p>
+
+    <!-- دکمه آهنگ -->
+    <button class="music-btn" id="musicBtn">▶ پخش آهنگمون</button>
+    <audio id="bgMusic" loop preload="none"></audio>
+
+    <br>
+    <!-- دکمه سوپرایز -->
+    <button class="love-btn" id="loveBtn">💌 یه حرف دارم برات...</button>
+  </div>
+</header>
+
+<!-- گالری -->
+<main class="wrap" id="mainContent">
+  <!-- بنر دو عکسی -->
+  <section class="banner" id="banner"></section>
+
+  <!-- ۶ عکس -->
+  <h2 class="sec-title" style="margin-top:48px">قاب‌های ما <span>📸</span></h2>
+  <p class="sec-sub">روی هر عکس بزن تا بزرگ بشه</p>
+  <div class="grid6" id="grid"></div>
+
+  <!-- اسلایدشو لمسی -->
+  <h2 class="sec-title" style="margin-top:56px">اسلایدشو خاطره‌ها ✨</h2>
+  <p class="sec-sub">با انگشت بکش و ببین</p>
+  <div class="strip" id="slides"></div>
+
+  <!-- اسلایدشو عکس‌های کارتونی -->
+  <h2 class="sec-title" style="margin-top:56px">قاب‌های کارتونی 🎨</h2>
+  <p class="sec-sub">نسخه انیمیشنی خاطره‌هامون</p>
+  <div class="strip" id="animSlides"></div>
+
+  <!-- فوتر -->
+  <div class="ending">
+    <div class="heart-big">❤</div>
+    <p>این صفحه همیشه همین‌جا می‌مونه،<br>هر وقت دلمون تنگ شد برمی‌گردیم اینجا.</p>
+  </div>
+</main>
+
+<!-- لایت‌باکس -->
+<div class="lightbox" id="lightbox" hidden>
+  <button class="lb-close" id="lbClose">✕</button>
+  <button class="lb-prev" id="lbPrev">‹</button>
+  <img id="lbImg" alt="عکس خاطره">
+  <button class="lb-next" id="lbNext">›</button>
+  <p class="lb-cap" id="lbCap"></p>
+  <div class="lb-bar">
+    <button id="lbSlide">▶ اسلایدشو</button>
+    <span id="lbCount"></span>
+  </div>
+</div>
+
+<!-- مودال نامه عاشقانه -->
+<div class="love-modal" id="loveModal" hidden>
+  <div class="love-card">
+    <button class="lb-close" id="loveClose">✕</button>
+    <div class="envelope">💌</div>
+    <h3>برای تو...</h3>
+    <p class="love-text" id="loveText"></p>
+    <div class="love-sign">❤ دوستت دارم ❤</div>
+  </div>
+  <div class="burst" id="burst"></div>
+</div>
+
+<!-- پنجره فصل‌ها: حذف شد -->
+
+<script src="script.js"></script>
+
+</body>
+</html>
