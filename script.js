@@ -1,6 +1,6 @@
 // ===== تنظیمات =====
 const START_DATE = new Date('2024-05-28T00:00:00'); // ۸ خرداد ۱۴۰۳
-const PASSCODE = '1403';                            // رمز ورود صفحه
+const PASSCODE = 'arshamAva$1';                            // رمز ورود صفحه
 const fa = n => Number(n).toLocaleString('fa-IR');
 
 const LOVE_TEXT = `سلام عشقم...
