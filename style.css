@@ -30,9 +30,9 @@ img{background:#f4dbe4}
 .gate-card h2{margin:8px 0 4px;color:var(--wine);font-size:20px}
 .gate-card p{color:#8a7a70;font-size:13px;margin-bottom:16px}
 .gate-card input{
-  width:100%;font-family:inherit;font-size:20px;text-align:center;letter-spacing:6px;
+  width:100%;font-family:inherit;font-size:17px;text-align:center;letter-spacing:1px;
   padding:12px;border-radius:14px;border:1.5px solid #f0d7de;background:#fff8fa;color:var(--wine);
-  outline:none;
+  outline:none;direction:ltr;
 }
 .gate-card input:focus{border-color:var(--rose2)}
 .gate-card button{
