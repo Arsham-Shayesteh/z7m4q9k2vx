@@ -1,0 +1,236 @@
+:root{
+  --cream:#fff8f0; --rose:#f9c5d5; --rose2:#f7a8bd;
+  --wine:#7a1f2b; --gold:#c9a24b; --ink:#4a2b33;
+}
+@font-face{font-family:Vazirmatn;src:url(Vazirmatn-Regular.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Vazirmatn;src:url(Vazirmatn-Medium.woff2) format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:Vazirmatn;src:url(Vazirmatn-Bold.woff2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:Vazirmatn;src:url(Vazirmatn-Black.woff2) format('woff2');font-weight:900;font-display:swap}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:hidden;max-width:100%}
+body{
+  font-family:Vazirmatn, Tahoma, sans-serif;
+  background:var(--cream); color:var(--ink);
+  min-height:100vh;
+}
+img{background:#f4dbe4}
+
+/* ===== قفل ورود ===== */
+.gate{
+  position:fixed;inset:0;z-index:999;display:flex;align-items:center;justify-content:center;
+  padding:20px;background:linear-gradient(160deg,#4d0a18,#a4133c);
+  transition:opacity .35s;
+}
+.gate.ok{opacity:0;pointer-events:none}
+.gate-card{
+  background:#fffdf9;border-radius:24px;padding:34px 26px;text-align:center;
+  width:100%;max-width:340px;box-shadow:0 24px 60px #0008;
+}
+.gate-icon{font-size:40px}
+.gate-card h2{margin:8px 0 4px;color:var(--wine);font-size:20px}
+.gate-card p{color:#8a7a70;font-size:13px;margin-bottom:16px}
+.gate-card input{
+  width:100%;font-family:inherit;font-size:20px;text-align:center;letter-spacing:6px;
+  padding:12px;border-radius:14px;border:1.5px solid #f0d7de;background:#fff8fa;color:var(--wine);
+  outline:none;
+}
+.gate-card input:focus{border-color:var(--rose2)}
+.gate-card button{
+  width:100%;margin-top:12px;border:none;cursor:pointer;font-family:inherit;font-weight:800;
+  padding:12px;border-radius:14px;color:#fff;font-size:16px;
+  background:linear-gradient(135deg,#c94f6d,var(--wine));box-shadow:0 8px 20px #a4133c55;
+}
+.gate-card small{display:block;margin-top:10px;color:#c0392b;min-height:16px;font-size:12px}
+.shake{animation:shake .35s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+body.locked{overflow:hidden}
+/* قلب‌های شناور */
+.hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0;max-width:100vw}
+.hearts span{position:absolute;bottom:-40px;opacity:.35;animation:float 9s linear infinite;font-size:22px}
+.hearts span:nth-child(1){right:10%;animation-delay:0s}
+.hearts span:nth-child(2){right:30%;animation-delay:2s;font-size:16px}
+.hearts span:nth-child(3){right:50%;animation-delay:4s;font-size:28px}
+.hearts span:nth-child(4){right:70%;animation-delay:1s}
+.hearts span:nth-child(5){right:85%;animation-delay:5s;font-size:18px}
+.hearts span:nth-child(6){right:60%;animation-delay:7s}
+@keyframes float{to{transform:translateY(-110vh) rotate(20deg)}}
+
+/* کاور */
+.hero{
+  position:relative;z-index:1;text-align:center;color:#fff;
+  background:linear-gradient(160deg,#7a1f2bcc,#c94f6dcc),
+    linear-gradient(160deg,#7a1f2b,#c94f6d);
+  padding:70px 20px 55px;
+  border-radius:0 0 36px 36px;
+  box-shadow:0 10px 30px #7a1f2b33;
+}
+.hero-inner{max-width:640px;margin:auto}
+.hero-date{color:#ffe9c9;letter-spacing:.5px}
+.hero h1{font-size:52px;margin:8px 0;font-weight:900;text-shadow:0 3px 15px #0006}
+.hero-sub{opacity:.95;line-height:2}
+
+/* شمارشگر */
+.counter{display:flex;gap:10px;justify-content:center;margin:26px 0 10px;flex-wrap:wrap}
+.c-box{background:#ffffff2e;border:1px solid #ffffff55;
+  border-radius:16px;min-width:72px;padding:10px 6px}
+.c-box b{font-size:26px;display:block;font-variant-numeric:tabular-nums}
+.c-box small{opacity:.9}
+.c-box.gold{background:#c9a24bee;border-color:#ffe9c9;color:#4a2300}
+.counter-line{color:#ffe9c9;font-size:14px}
+.music-btn{
+  margin-top:18px;border:none;cursor:pointer;
+  background:linear-gradient(135deg,var(--gold),#f3d27a);color:#4a2300;
+  font-family:inherit;font-weight:800;font-size:16px;
+  padding:12px 28px;border-radius:999px;box-shadow:0 6px 18px #0005;
+  transition:.25s;
+}
+.music-btn:hover{transform:scale(1.04)}
+.music-btn.playing{background:#fff;color:var(--wine)}
+.music-hint{font-size:11px;opacity:.7;margin-top:8px}
+.music-hint code{background:#0006;padding:1px 6px;border-radius:6px}
+
+/* گالری */
+.wrap{position:relative;z-index:1;max-width:1000px;margin:auto;padding:0 16px 60px}
+.sec-title{text-align:center;color:var(--wine);font-size:26px}
+.sec-sub{text-align:center;opacity:.7;margin:6px 0 20px}
+
+/* برش هوشمند عکس‌ها: سرها بیرون نزنن */
+img.ph-portrait{object-position:50% 0%}
+img.ph-square{object-position:50% 18%}
+img.ph-landscape{object-position:50% 45%}
+
+/* بنر دو عکسی */
+.banner{
+  display:grid;grid-template-columns:1fr 1fr;gap:14px;
+  margin:-28px 0 0;position:relative;z-index:2;
+}
+.banner button{
+  border:none;cursor:pointer;padding:0;overflow:hidden;border-radius:22px;
+  background:#f4dbe4;box-shadow:0 10px 30px #7a1f2b33;
+  aspect-ratio:1/1;transition:.3s;
+}
+.banner img{width:100%;height:100%;object-fit:cover;display:block;transition:.45s}
+.banner button:hover{transform:translateY(-4px);box-shadow:0 18px 40px #a4133c55}
+.banner button:hover img{transform:scale(1.05)}
+
+/* گرید عکس‌های واقعی */
+.grid6{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.grid6 .card{
+  border:none;cursor:pointer;padding:0;overflow:hidden;border-radius:18px;
+  background:#f4dbe4;box-shadow:0 4px 16px #7a1f2b1f;transition:.25s;
+  position:relative;aspect-ratio:3/4;
+}
+.grid6 .card img{width:100%;height:100%;object-fit:cover;display:block;transition:.4s}
+.grid6 .card:hover{transform:translateY(-5px) rotate(-.5deg);box-shadow:0 14px 30px #a4133c44}
+.grid6 .card:hover img{transform:scale(1.08)}
+.grid6 .card span{
+  position:absolute;bottom:10px;right:10px;
+  background:#4d0a18b3;
+  color:#fff;font-size:12px;padding:4px 12px;border-radius:999px;
+}
+.ending{text-align:center;margin-top:44px;line-height:2.2;color:var(--wine)}
+.heart-big{font-size:44px;animation:beat 1.4s infinite}
+@keyframes beat{0%,100%{transform:scale(1)}30%{transform:scale(1.25)}}
+
+/* لایت‌باکس */
+.lightbox{
+  position:fixed;inset:0;z-index:50;background:#1d0a0ecc;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:20px;
+}
+.lightbox[hidden]{display:none}
+.lightbox img{max-width:min(90vw,800px);max-height:70vh;border-radius:16px;box-shadow:0 10px 50px #000}
+.lb-cap{color:#ffd9e3;margin-top:10px;display:none}
+.lb-close,.lb-prev,.lb-next{
+  position:absolute;border:none;cursor:pointer;color:#fff;font-size:28px;
+  background:#ffffff22;width:48px;height:48px;border-radius:50%;
+}
+.lb-close{top:16px;left:16px}
+.lb-prev{right:12px;top:45%}
+.lb-next{left:12px;top:45%}
+.lb-bar{margin-top:12px;display:flex;gap:14px;align-items:center;color:#fff}
+.lb-bar button{
+  border:none;cursor:pointer;font-family:inherit;border-radius:999px;
+  padding:8px 18px;background:var(--gold);color:#4a2300;font-weight:700;
+}
+
+/* دکمه نامه + مودال */
+.love-btn{
+  margin-top:14px;border:2px solid #ffe9c9;background:#ffffff22;color:#fff;
+  font-family:inherit;font-weight:800;font-size:16px;cursor:pointer;
+  padding:12px 30px;border-radius:999px;
+  animation:glow 2s ease-in-out infinite;transition:.25s;
+}
+.love-btn:hover{transform:scale(1.06);background:#fff;color:var(--wine)}
+@keyframes glow{
+  0%,100%{box-shadow:0 0 8px #ffd70066}
+  50%{box-shadow:0 0 26px #ffd700cc, 0 0 44px #ff4d6d88}
+}
+.love-modal{
+  position:fixed;inset:0;z-index:60;background:#2b0713ee;
+  display:flex;align-items:center;justify-content:center;padding:20px;
+}
+.love-modal[hidden]{display:none}
+.love-card{
+  position:relative;max-width:480px;width:100%;text-align:center;
+  background:linear-gradient(170deg,#fffdf8,#ffe3ec);
+  border-radius:26px;padding:38px 28px 30px;color:var(--wine);
+  border:2px solid var(--gold);
+  box-shadow:0 0 60px #ff4d6d88, 0 20px 60px #0008;
+  animation:pop .45s cubic-bezier(.2,1.6,.4,1);
+  max-height:82vh;overflow-y:auto;
+}
+@keyframes pop{from{transform:scale(.6) rotate(-4deg);opacity:0}}
+.love-card .envelope{font-size:54px;animation:bounce 1.6s infinite}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px) rotate(-6deg)}}
+.love-card h3{margin:6px 0 14px;font-size:22px}
+.love-text{
+  line-height:2.4;font-size:16px;min-height:120px;white-space:pre-line;
+  border-right:3px solid var(--rose2);padding-right:10px;text-align:right;
+}
+.love-text::after{content:"▍";animation:blink 1s infinite;color:var(--wine2)}
+@keyframes blink{50%{opacity:0}}
+.love-sign{margin-top:18px;font-weight:900;color:var(--wine2);animation:beat 1.4s infinite}
+.love-card .lb-close{color:var(--wine);background:#0001;top:10px;left:10px}
+.burst{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.burst span{position:absolute;bottom:30%;font-size:22px;animation:burstUp 1.8s ease-out forwards}
+@keyframes burstUp{
+  from{transform:translateY(0) scale(.5);opacity:1}
+  to{transform:translateY(-46vh) scale(1.4) rotate(24deg);opacity:0}
+}
+
+/* ===== نوار عکس اسکرولی ===== */
+.strip{
+  display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;
+  padding:6px 4px 18px;scrollbar-width:none;overscroll-behavior-x:contain;
+  -webkit-overflow-scrolling:touch;
+}
+.strip::-webkit-scrollbar{display:none}
+.strip-item{
+  flex:0 0 250px;scroll-snap-align:start;position:relative;cursor:pointer;
+  border:none;padding:0;border-radius:20px;overflow:hidden;background:#f4dbe4;
+  box-shadow:0 8px 24px #7a1f2b2e;aspect-ratio:3/4;transition:.25s;
+}
+.strip-item img{width:100%;height:100%;object-fit:cover;display:block;transition:.4s}
+.strip-item:hover{transform:translateY(-4px);box-shadow:0 16px 34px #a4133c44}
+.strip-item:hover img{transform:scale(1.05)}
+.strip-item span{
+  position:absolute;bottom:10px;right:10px;left:10px;
+  background:#4d0a18b3;color:#fff;
+  font-size:12px;padding:6px 12px;border-radius:999px;text-align:right;
+}
+@media (max-width:640px){
+  .strip-item{flex:0 0 190px}
+  .strip{gap:12px}
+}
+
+/* موبایل */
+@media (max-width:640px){
+  .hero h1{font-size:38px}
+  .banner{grid-template-columns:1fr;margin-top:-20px}
+  .banner button{aspect-ratio:16/10}
+  .grid6{grid-template-columns:repeat(2,1fr);gap:10px}
+  .c-box{min-width:60px}
+  .c-box b{font-size:20px}
+  .slide img{height:300px}
+}
