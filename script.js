@@ -34,6 +34,19 @@ const ANIM = [
   { file: 'a8.jpg', cap: '', orient: 'landscape' }
 ];
 
+// عکس‌های تک‌نفره
+const SOLO = [
+  { file: 'r4.jpg', orient: 'portrait' },
+  { file: 'a3.jpg', orient: 'square' },
+  { file: 'a6.jpg', orient: 'square' },
+  { file: 'a7.jpg', orient: 'square' },
+  { file: 'a9.jpg', orient: 'square' },
+  { file: 's1.jpg', orient: 'portrait' },
+  { file: 's2.jpg', orient: 'portrait' },
+  { file: 's3.jpg', orient: 'portrait' },
+  { file: 's4.jpg', orient: 'portrait' }
+];
+
 // جای‌نگهدار رنگی وقتی عکس نبود
 function ph(name) {
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800">`
@@ -50,6 +63,7 @@ function toPhoto(p) {
 }
 const REAL_P = REAL.map(toPhoto);
 const ANIM_P = ANIM.map(toPhoto);
+const SOLO_P = SOLO.map(toPhoto);
 
 function imgTag(p, extra = '') {
   const style = p.pos ? `style="object-position:${p.pos}"` : '';
@@ -234,6 +248,20 @@ function startApp() {
   }
   buildStrip({ containerId: 'slides', list: REAL_P.slice(8) });
   buildStrip({ containerId: 'animSlides', list: ANIM_P });
+
+  // نوار متحرک تک‌نگاره‌ها (پولاروید)
+  const track = document.getElementById('soloTrack');
+  const makePolaroid = (p, i) => {
+    const b = document.createElement('button');
+    b.className = 'polaroid';
+    b.innerHTML = `${imgTag(p)}<span class="tape"></span>`;
+    b.onclick = () => openLb(SOLO_P, i);
+    return b;
+  };
+  // دو بار تکرار می‌شود تا حرکت پیوسته باشد
+  for (let round = 0; round < 2; round++) {
+    SOLO_P.forEach((p, i) => track.appendChild(makePolaroid(p, i)));
+  }
 
   // نامه عاشقانه
   const loveModal = document.getElementById('loveModal');
