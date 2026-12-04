@@ -264,7 +264,8 @@ function startApp() {
   const SEASONS = [
     { key: 'spring', name: 'بهار', icon: '🌸', quote: 'شکوفه‌ها هم عاشق میشن', parts: 26,
       photos: ['q1.jpg', 'q2.jpg', 'q3.jpg', 'q4.jpg'] },
-    { key: 'summer', name: 'تابستان', icon: '☀️', quote: 'گرمای دستات', parts: 18, photos: [] },
+    { key: 'summer', name: 'تابستان', icon: '☀️', quote: 'گرمای دستات', parts: 18,
+      photos: ['u1.jpg', 'u2.jpg', 'u3.jpg', 'u4.jpg'] },
     { key: 'autumn', name: 'پاییز', icon: '🍂', quote: 'برگ‌ریزان دلم', parts: 22, photos: [] },
     { key: 'winter', name: 'زمستان', icon: '❄️', quote: 'هوای سرد، آغوش گرم', parts: 34, photos: [] }
   ];
