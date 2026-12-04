@@ -234,18 +234,18 @@ function startApp() {
   };
 
   // نوار عکس (اسکرول افقی)
-  function buildStrip({ containerId, list }) {
+  function buildStrip({ containerId, list, itemClass = 'strip-item' }) {
     const el = document.getElementById(containerId);
     el.innerHTML = '';
     list.forEach((p, i) => {
       const b = document.createElement('button');
-      b.className = 'strip-item';
+      b.className = itemClass;
       b.innerHTML = imgTag(p, 'loading="lazy"');
       b.onclick = () => openLb(list, i);
       el.appendChild(b);
     });
   }
-  buildStrip({ containerId: 'slides', list: REAL_P.slice(8) });
+  buildStrip({ containerId: 'slides', list: REAL_P.slice(8), itemClass: 'mem-card' });
   buildStrip({ containerId: 'animSlides', list: ANIM_P });
 
   // تک‌نگاره‌ها: نوار اسکرول دستی
