@@ -249,19 +249,15 @@ function startApp() {
   buildStrip({ containerId: 'slides', list: REAL_P.slice(8) });
   buildStrip({ containerId: 'animSlides', list: ANIM_P });
 
-  // نوار متحرک تک‌نگاره‌ها (پولاروید)
+  // تک‌نگاره‌ها: نوار اسکرول دستی
   const track = document.getElementById('soloTrack');
-  const makePolaroid = (p, i) => {
+  SOLO_P.forEach((p, i) => {
     const b = document.createElement('button');
-    b.className = 'polaroid';
-    b.innerHTML = `${imgTag(p)}<span class="tape"></span>`;
+    b.className = 'solo-card';
+    b.innerHTML = imgTag(p, 'loading="lazy"');
     b.onclick = () => openLb(SOLO_P, i);
-    return b;
-  };
-  // دو بار تکرار می‌شود تا حرکت پیوسته باشد
-  for (let round = 0; round < 2; round++) {
-    SOLO_P.forEach((p, i) => track.appendChild(makePolaroid(p, i)));
-  }
+    track.appendChild(b);
+  });
 
   // نامه عاشقانه
   const loveModal = document.getElementById('loveModal');
