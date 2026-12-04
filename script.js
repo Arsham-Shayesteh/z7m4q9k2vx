@@ -266,7 +266,8 @@ function startApp() {
       photos: ['q1.jpg', 'q2.jpg', 'q3.jpg', 'q4.jpg'] },
     { key: 'summer', name: 'تابستان', icon: '☀️', quote: 'گرمای دستات', parts: 18,
       photos: ['u1.jpg', 'u2.jpg', 'u3.jpg', 'u4.jpg'] },
-    { key: 'autumn', name: 'پاییز', icon: '🍂', quote: 'برگ‌ریزان دلم', parts: 22, photos: [] },
+    { key: 'autumn', name: 'پاییز', icon: '🍂', quote: 'برگ‌ریزان دلم', parts: 22,
+      photos: ['v1.jpg', 'v2.jpg', 'v3.jpg', 'v4.jpg'] },
     { key: 'winter', name: 'زمستان', icon: '❄️', quote: 'هوای سرد، آغوش گرم', parts: 34, photos: [] }
   ];
   const seasonModal = document.getElementById('seasonModal');
@@ -284,7 +285,7 @@ function startApp() {
     seasonBanner.className = 'season-banner ' + s.key;
     seasonBanner.querySelector('.sun').style.display = s.key === 'summer' ? 'block' : 'none';
     seasonBanner.querySelector('.snowground').style.display = s.key === 'winter' ? 'block' : 'none';
-    seasonTitle.innerHTML = `${s.icon} <span>${s.name}</span> <small>${s.quote}</small>`;
+    seasonTitle.innerHTML = `${s.icon} <span>${s.name}</span>`;
 
     seasonParts.innerHTML = '';
     for (let k = 0; k < s.parts; k++) {
