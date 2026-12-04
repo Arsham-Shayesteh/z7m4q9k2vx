@@ -199,38 +199,39 @@ img.ph-landscape{object-position:50% 45%}
   to{transform:translateY(-46vh) scale(1.4) rotate(24deg);opacity:0}
 }
 
-/* ===== تک‌نگاره‌ها: نوار پولاروید متحرک ===== */
-.marquee{
-  position:relative;overflow:hidden;padding:16px 0 26px;margin-top:6px;
-  background:radial-gradient(600px 200px at 50% 50%, #ffe9f0, transparent 70%);
-  -webkit-mask-image:linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-  mask-image:linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+/* ===== تک‌نگاره‌ها: نوار اسکرول دستی ===== */
+.solo-band{
+  position:relative;margin:8px 0 10px;padding:16px 14px 10px;border-radius:26px;overflow:hidden;
+  background:linear-gradient(160deg,#4d0a18,#8e1330 55%,#a4133c);
+  box-shadow:0 18px 40px #a4133c44;
 }
-.marquee-track{
-  display:flex;gap:22px;width:max-content;
-  animation:marquee 45s linear infinite;
+.solo-band::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(500px 220px at 85% -10%, #ffffff2e, transparent 70%);
 }
-.marquee:hover .marquee-track,
-.marquee:active .marquee-track{animation-play-state:paused}
-@keyframes marquee{to{transform:translateX(-50%)}}
-
-.polaroid{
-  position:relative;flex:0 0 auto;width:176px;cursor:pointer;
-  background:#fffdf8;border:none;padding:9px 9px 16px;border-radius:4px;
-  box-shadow:0 12px 26px #7a1f2b2e, 0 2px 4px #0002;
-  transform:rotate(-2deg);transition:transform .25s, box-shadow .25s;
+.solo-scroll{
+  position:relative;display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;
+  padding:4px 2px 10px;scrollbar-width:thin;scrollbar-color:#ffffff66 transparent;
+  -webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;
 }
-.polaroid:nth-child(even){transform:rotate(2.2deg)}
-.polaroid:nth-child(3n){transform:rotate(-1deg)}
-.polaroid:hover{transform:rotate(0) translateY(-6px) scale(1.03);box-shadow:0 20px 40px #a4133c55;z-index:2}
-.polaroid img{width:100%;aspect-ratio:3/4;height:auto;object-fit:cover;object-position:50% 20%;display:block;border-radius:2px;filter:saturate(.95)}
-.polaroid .tape{
-  position:absolute;top:-9px;left:50%;width:56px;height:18px;margin-right:-28px;
-  background:#f7e2a8cc;transform:rotate(-4deg);border-radius:2px;
-  box-shadow:0 1px 2px #0002;
+.solo-scroll::-webkit-scrollbar{height:6px}
+.solo-scroll::-webkit-scrollbar-track{background:#ffffff1f;border-radius:99px}
+.solo-scroll::-webkit-scrollbar-thumb{background:#ffffff66;border-radius:99px}
+.solo-card{
+  flex:0 0 210px;scroll-snap-align:start;position:relative;cursor:pointer;
+  border:none;padding:0;border-radius:16px;overflow:hidden;background:#2b0713;
+  box-shadow:0 12px 26px #0007;aspect-ratio:3/4;transition:transform .25s;
 }
+.solo-card img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .45s}
+.solo-card::after{
+  content:"";position:absolute;inset:0;border-radius:16px;
+  border:1px solid #ffffff38;pointer-events:none;
+}
+.solo-card:hover{transform:translateY(-4px)}
+.solo-card:hover img{transform:scale(1.05)}
 @media (max-width:640px){
-  .polaroid{width:134px;padding-bottom:14px}
+  .solo-card{flex:0 0 168px}
+  .solo-band{padding:12px 10px 8px;border-radius:20px}
 }
 .strip{
   display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;
