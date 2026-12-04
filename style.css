@@ -233,6 +233,49 @@ img.ph-landscape{object-position:50% 45%}
   .solo-card{flex:0 0 168px}
   .solo-band{padding:12px 10px 8px;border-radius:20px}
 }
+
+/* ===== اسلایدشو خاطره‌ها: نوار شیک ===== */
+.mem-band{
+  position:relative;overflow:hidden;margin:6px 0 8px;padding:20px 16px 12px;border-radius:30px;
+  background:
+    radial-gradient(420px 180px at 88% -20%, #fff8d9 0%, transparent 70%),
+    linear-gradient(150deg,#fff5f9 0%,#ffe9f1 55%,#ffd9e6 100%);
+  box-shadow:0 16px 40px #a4133c26, inset 0 0 0 1px #ffffffb3;
+}
+.mem-band::before{
+  content:"";position:absolute;top:-40px;right:-30px;width:160px;height:160px;border-radius:50%;
+  background:radial-gradient(circle,#ffd0e0aa,transparent 70%);pointer-events:none;
+}
+.mem-scroll{
+  position:relative;display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;
+  padding:6px 2px 12px;scrollbar-width:thin;scrollbar-color:#f7a8bd transparent;
+  -webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;
+}
+.mem-scroll::-webkit-scrollbar{height:6px}
+.mem-scroll::-webkit-scrollbar-track{background:#ffffff80;border-radius:99px}
+.mem-scroll::-webkit-scrollbar-thumb{background:#f7a8bd;border-radius:99px}
+
+.mem-card{
+  flex:0 0 250px;scroll-snap-align:start;position:relative;cursor:pointer;
+  border:4px solid #fff;border-radius:24px;overflow:hidden;padding:0;
+  background:#ffeef4;aspect-ratio:3/4;
+  box-shadow:0 12px 28px #a4133c33, 0 2px 6px #00000014;
+  transition:transform .3s, box-shadow .3s;
+}
+.mem-card img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.mem-card::after{
+  content:"";position:absolute;inset:0;border-radius:20px;pointer-events:none;
+  box-shadow:inset 0 0 0 1px #e9c9a455;
+  background:linear-gradient(180deg,transparent 70%,#4d0a181f 100%);
+}
+.mem-card:hover{transform:translateY(-8px) scale(1.02);box-shadow:0 22px 44px #a4133c55}
+.mem-card:hover img{transform:scale(1.06)}
+
+@media (max-width:640px){
+  .mem-band{padding:14px 10px 10px;border-radius:22px}
+  .mem-card{flex:0 0 190px;border-width:3px}
+}
+
 .strip{
   display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;
   padding:6px 4px 18px;scrollbar-width:none;overscroll-behavior-x:contain;
