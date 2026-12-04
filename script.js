@@ -245,7 +245,9 @@ function startApp() {
       el.appendChild(b);
     });
   }
-  buildStrip({ containerId: 'slides', list: REAL_P.slice(8), itemClass: 'mem-card' });
+  const memList = REAL_P.slice(8);
+  [memList[0], memList[1]] = [memList[1], memList[0]];
+  buildStrip({ containerId: 'slides', list: memList, itemClass: 'mem-card' });
   buildStrip({ containerId: 'animSlides', list: ANIM_P });
 
   // تک‌نگاره‌ها: نوار اسکرول دستی
