@@ -40,13 +40,12 @@ const SOLO = [
   { file: 'p4.jpg', orient: 'portrait', pos: '50% 10%' },
   { file: 'p5.jpg', orient: 'portrait', pos: '50% 8%' },
   { file: 'p2.jpg', orient: 'portrait', pos: '50% 8%' },
-  { file: 'p3.jpg', orient: 'portrait', pos: '50% 8%' },
+  { file: 'p9.jpg', orient: 'portrait', pos: '50% 8%' },
   { file: 'p6.jpg', orient: 'square', pos: '50% 15%' },
   { file: 'p7.jpg', orient: 'square', pos: '50% 15%' },
   { file: 'p8.jpg', orient: 'portrait', pos: '50% 12%' },
-  { file: 'p9.jpg', orient: 'portrait', pos: '50% 8%' }
+  { file: 'p3.jpg', orient: 'portrait', pos: '50% 8%' }
 ];
-
 // جای‌نگهدار رنگی وقتی عکس نبود
 function ph(name) {
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800">`
