@@ -51,6 +51,7 @@
     <br>
     <!-- دکمه سوپرایز -->
     <button class="love-btn" id="loveBtn">💌 یه حرف دارم برات...</button>
+    <button class="love-btn season-btn" id="seasonsBtn">🌿 فصل‌ها</button>
   </div>
 </header>
 
@@ -114,9 +115,36 @@
   <div class="burst" id="burst"></div>
 </div>
 
-<!-- پنجره فصل‌ها: حذف شد -->
+<!-- پنجره فصل‌ها -->
+<div class="season-modal" id="seasonModal" hidden>
+  <div class="season-box">
+    <button class="lb-close" id="seasonClose">✕</button>
 
-<script src="script.js?v=12"></script>
+    <div class="season-banner" id="seasonBanner">
+      <div class="sky"></div>
+      <div class="sun"></div>
+      <div class="snowground"></div>
+      <div class="tree">
+        <i class="trunk"></i><i class="branch l"></i><i class="branch r"></i>
+        <i class="branch l2"></i><i class="branch r2"></i>
+        <i class="canopy c1"></i><i class="canopy c2"></i><i class="canopy c3"></i>
+        <i class="canopy c4"></i><i class="canopy c5"></i><i class="canopy c6"></i>
+      </div>
+      <div class="parts" id="seasonParts"></div>
+      <div class="season-title" id="seasonTitle"></div>
+    </div>
+
+    <div class="s-grid" id="seasonGrid"></div>
+
+    <div class="season-nav">
+      <button id="seasonNext">فصل بعدی ›</button>
+      <span id="seasonCount"></span>
+      <button id="seasonPrev">‹ فصل قبلی</button>
+    </div>
+  </div>
+</div>
+
+<script src="script.js?v=13"></script>
 
 </body>
 </html>
