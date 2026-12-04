@@ -319,6 +319,87 @@ img.ph-landscape{object-position:50% 45%}
   .strip{gap:12px}
 }
 
+/* ===== پنجره فصل‌ها ===== */
+.season-btn{animation:none;border-color:#ffd7e8}
+.season-modal{
+  position:fixed;inset:0;z-index:70;background:#2b0713ee;
+  display:flex;align-items:center;justify-content:center;padding:14px;overflow-y:auto;
+}
+.season-modal[hidden]{display:none}
+.season-box{
+  position:relative;width:100%;max-width:520px;background:#fffdf9;
+  border-radius:26px;padding:14px;box-shadow:0 24px 70px #000a;
+  animation:pop .35s cubic-bezier(.2,1.5,.4,1);
+  max-height:92vh;overflow-y:auto;overscroll-behavior:contain;
+}
+.season-banner{position:relative;height:200px;border-radius:20px;overflow:hidden;display:flex;align-items:flex-end;justify-content:center}
+.season-banner .sky{position:absolute;inset:0}
+.spring .sky{background:linear-gradient(#e7f6ff,#ffe6f1 62%,#ffd7e8)}
+.summer .sky{background:linear-gradient(#d8f0ff,#fff3d6 62%,#ffe4a8)}
+.autumn .sky{background:linear-gradient(#fff1e2,#ffe0c2 60%,#ffc894)}
+.winter .sky{background:linear-gradient(#eff5ff,#dce8f8 60%,#cbdcf2)}
+
+.tree{position:relative;width:220px;height:190px;z-index:2;transform-origin:bottom center;animation:sway 5s ease-in-out infinite}
+.trunk{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:16px;height:86px;background:linear-gradient(#97613f,#7a4a30);border-radius:8px 8px 3px 3px}
+.branch{position:absolute;bottom:60px;width:62px;height:8px;background:#8a5a3b;border-radius:6px}
+.branch.l{left:48px;transform:rotate(-32deg)}
+.branch.r{right:48px;transform:rotate(32deg)}
+.branch.l2{bottom:92px;width:46px;left:60px;transform:rotate(-42deg)}
+.branch.r2{bottom:92px;width:46px;right:60px;transform:rotate(42deg)}
+.canopy{position:absolute;border-radius:50%;filter:blur(1px)}
+.c1{width:120px;height:100px;left:50px;bottom:72px}
+.c2{width:92px;height:82px;left:26px;bottom:52px}
+.c3{width:92px;height:82px;right:26px;bottom:52px}
+.c4{width:84px;height:72px;left:68px;bottom:114px}
+.c5{width:66px;height:58px;left:36px;bottom:106px;opacity:.95}
+.c6{width:66px;height:58px;right:36px;bottom:106px;opacity:.95}
+.spring .canopy{background:radial-gradient(circle at 35% 30%,#ffd6e6,#ff8fbe)}
+.autumn .canopy{background:radial-gradient(circle at 35% 30%,#ffd9a0,#e8842c)}
+.summer .canopy{background:radial-gradient(circle at 35% 30%,#d3f0b8,#6cbb57)}
+.winter .canopy{display:none}
+@keyframes sway{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(2.5deg)}}
+
+.sun{position:absolute;top:20px;left:30px;width:56px;height:56px;border-radius:50%;background:#ffe27a;box-shadow:0 0 42px #ffd24d;z-index:1;display:none}
+.sun::before{content:"";position:absolute;inset:-28px;border-radius:50%;background:conic-gradient(from 0deg,#ffd24d55 0 7deg,transparent 7deg 30deg);animation:spin 26s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.snowground{position:absolute;bottom:0;right:0;left:0;height:22px;background:#fff;opacity:.9;z-index:1;display:none}
+
+.parts{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:3}
+.parts span{position:absolute;top:-16px;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(260px) translateX(36px) rotate(340deg)}}
+.spring .parts span{width:10px;height:8px;border-radius:50% 0 50% 50%;background:#ff9ec4}
+.autumn .parts span{width:12px;height:9px;border-radius:0 50% 0 50%;background:#ef8b2e}
+.winter .parts span{width:6px;height:6px;border-radius:50%;background:#fff}
+.summer .parts span{width:7px;height:7px;border-radius:50%;background:#fff6bf;box-shadow:0 0 8px #ffef8a}
+
+.season-title{
+  position:absolute;top:12px;right:14px;z-index:4;
+  background:#ffffffdd;padding:6px 16px;border-radius:999px;color:var(--wine);font-weight:800;
+  display:flex;gap:8px;align-items:center;box-shadow:0 4px 14px #0002;font-size:13px;
+}
+.season-title small{font-weight:400;opacity:.65;font-size:11px}
+
+.s-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.s-grid .card{
+  border:none;cursor:pointer;padding:0;overflow:hidden;border-radius:16px;aspect-ratio:1/1;
+  background:#f4dbe4;box-shadow:0 4px 14px #7a1f2b1f;transition:.25s;position:relative;
+}
+.s-grid .card img{width:100%;height:100%;object-fit:cover;display:block;transition:.4s}
+.s-grid .card:hover{transform:translateY(-4px);box-shadow:0 12px 28px #a4133c44}
+.s-grid .card:hover img{transform:scale(1.06)}
+.soon{
+  grid-column:1/-1;text-align:center;color:#9a8578;font-size:13px;
+  padding:26px 10px;border:1.5px dashed #f0d7de;border-radius:16px;background:#fff8fa;
+}
+.season-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px}
+.season-nav button{
+  border:none;cursor:pointer;font-family:inherit;font-weight:700;font-size:13px;
+  padding:9px 16px;border-radius:999px;color:#fff;
+  background:linear-gradient(135deg,#c94f6d,var(--wine));box-shadow:0 5px 14px #a4133c44;
+}
+.season-nav span{font-size:12px;color:var(--wine);opacity:.75}
+.season-box .lb-close{color:var(--wine);background:#0001;top:20px;left:20px;width:34px;height:34px;font-size:15px;z-index:9}
+
 /* موبایل */
 @media (max-width:640px){
   .hero h1{font-size:38px}
