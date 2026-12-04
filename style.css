@@ -107,7 +107,7 @@ img.ph-landscape{object-position:50% 45%}
 .banner button{
   border:none;cursor:pointer;padding:0;overflow:hidden;border-radius:22px;
   background:#f4dbe4;box-shadow:0 10px 30px #7a1f2b33;
-  aspect-ratio:1/1;transition:.3s;
+  aspect-ratio:4/5;transition:.3s;
 }
 .banner img{width:100%;height:100%;object-fit:cover;display:block;transition:.45s}
 .banner button:hover{transform:translateY(-4px);box-shadow:0 18px 40px #a4133c55}
@@ -323,7 +323,7 @@ img.ph-landscape{object-position:50% 45%}
 @media (max-width:640px){
   .hero h1{font-size:38px}
   .banner{grid-template-columns:1fr;margin-top:-20px}
-  .banner button{aspect-ratio:16/10}
+  .banner button{aspect-ratio:1/1}
   .grid6{grid-template-columns:repeat(2,1fr);gap:10px}
   .c-box{min-width:60px}
   .c-box b{font-size:20px}
