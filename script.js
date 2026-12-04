@@ -36,15 +36,15 @@ const ANIM = [
 
 // عکس‌های تک‌نفره
 const SOLO = [
-  { file: 'r4.jpg', orient: 'portrait' },
-  { file: 'a3.jpg', orient: 'square' },
-  { file: 'a6.jpg', orient: 'square' },
-  { file: 'a7.jpg', orient: 'square' },
-  { file: 'a9.jpg', orient: 'square' },
   { file: 's1.jpg', orient: 'portrait' },
   { file: 's2.jpg', orient: 'portrait' },
   { file: 's3.jpg', orient: 'portrait' },
-  { file: 's4.jpg', orient: 'portrait' }
+  { file: 's4.jpg', orient: 'portrait' },
+  { file: 's5.jpg', orient: 'portrait' },
+  { file: 's6.jpg', orient: 'portrait' },
+  { file: 's7.jpg', orient: 'portrait' },
+  { file: 's8.jpg', orient: 'portrait' },
+  { file: 's9.jpg', orient: 'portrait' }
 ];
 
 // جای‌نگهدار رنگی وقتی عکس نبود
