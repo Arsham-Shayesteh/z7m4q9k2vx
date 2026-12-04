@@ -260,6 +260,83 @@ function startApp() {
     track.appendChild(b);
   });
 
+  // پنجره فصل‌ها
+  const SEASONS = [
+    { key: 'spring', name: 'بهار', icon: '🌸', quote: 'شکوفه‌ها هم عاشق میشن', parts: 26,
+      photos: ['q1.jpg', 'q2.jpg', 'q3.jpg', 'q4.jpg'] },
+    { key: 'summer', name: 'تابستان', icon: '☀️', quote: 'گرمای دستات', parts: 18, photos: [] },
+    { key: 'autumn', name: 'پاییز', icon: '🍂', quote: 'برگ‌ریزان دلم', parts: 22, photos: [] },
+    { key: 'winter', name: 'زمستان', icon: '❄️', quote: 'هوای سرد، آغوش گرم', parts: 34, photos: [] }
+  ];
+  const seasonModal = document.getElementById('seasonModal');
+  const seasonBanner = document.getElementById('seasonBanner');
+  const seasonParts = document.getElementById('seasonParts');
+  const seasonTitle = document.getElementById('seasonTitle');
+  const seasonGrid = document.getElementById('seasonGrid');
+  const seasonCount = document.getElementById('seasonCount');
+  let seasonIdx = 0;
+
+  function showSeason(n) {
+    seasonIdx = (n + SEASONS.length) % SEASONS.length;
+    const s = SEASONS[seasonIdx];
+
+    seasonBanner.className = 'season-banner ' + s.key;
+    seasonBanner.querySelector('.sun').style.display = s.key === 'summer' ? 'block' : 'none';
+    seasonBanner.querySelector('.snowground').style.display = s.key === 'winter' ? 'block' : 'none';
+    seasonTitle.innerHTML = `${s.icon} <span>${s.name}</span> <small>${s.quote}</small>`;
+
+    seasonParts.innerHTML = '';
+    for (let k = 0; k < s.parts; k++) {
+      const sp = document.createElement('span');
+      sp.style.right = (Math.random() * 100) + '%';
+      sp.style.animationDuration = (4 + Math.random() * 5).toFixed(1) + 's';
+      sp.style.animationDelay = (-Math.random() * 8).toFixed(1) + 's';
+      sp.style.opacity = (0.5 + Math.random() * 0.5).toFixed(2);
+      seasonParts.appendChild(sp);
+    }
+
+    seasonGrid.innerHTML = '';
+    if (s.photos.length) {
+      const list = s.photos.map(f => toPhoto({ file: f, orient: 'landscape' }));
+      list.forEach((p, i) => {
+        const b = document.createElement('button');
+        b.className = 'card';
+        b.innerHTML = imgTag(p, 'loading="lazy"');
+        b.onclick = () => { closeSeason(); openLb(list, i); };
+        seasonGrid.appendChild(b);
+      });
+    } else {
+      const d = document.createElement('div');
+      d.className = 'soon';
+      d.textContent = 'عکس‌های این فصل به‌زودی...';
+      seasonGrid.appendChild(d);
+    }
+
+    seasonCount.textContent = `${fa(seasonIdx + 1)} از ${fa(SEASONS.length)}`;
+  }
+
+  function openSeason() {
+    showSeason(0);
+    seasonModal.hidden = false;
+    document.body.style.overflow = 'hidden';
+  }
+  function closeSeason() {
+    seasonModal.hidden = true;
+    document.body.style.overflow = '';
+  }
+
+  document.getElementById('seasonsBtn').onclick = openSeason;
+  document.getElementById('seasonClose').onclick = closeSeason;
+  document.getElementById('seasonNext').onclick = () => showSeason(seasonIdx + 1);
+  document.getElementById('seasonPrev').onclick = () => showSeason(seasonIdx - 1);
+  seasonModal.onclick = e => { if (e.target === seasonModal) closeSeason(); };
+  document.addEventListener('keydown', e => {
+    if (seasonModal.hidden) return;
+    if (e.key === 'Escape') closeSeason();
+    if (e.key === 'ArrowLeft') showSeason(seasonIdx + 1);
+    if (e.key === 'ArrowRight') showSeason(seasonIdx - 1);
+  });
+
   // نامه عاشقانه
   const loveModal = document.getElementById('loveModal');
   const loveTextEl = document.getElementById('loveText');
