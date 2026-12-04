@@ -268,7 +268,8 @@ function startApp() {
       photos: ['u1.jpg', 'u2.jpg', 'u3.jpg', 'u4.jpg'] },
     { key: 'autumn', name: 'پاییز', icon: '🍂', quote: 'برگ‌ریزان دلم', parts: 22,
       photos: ['v1.jpg', 'v2.jpg', 'v3.jpg', 'v4.jpg'] },
-    { key: 'winter', name: 'زمستان', icon: '❄️', quote: 'هوای سرد، آغوش گرم', parts: 34, photos: [] }
+    { key: 'winter', name: 'زمستان', icon: '❄️', quote: 'هوای سرد، آغوش گرم', parts: 34,
+      photos: ['w1.jpg', 'w2.jpg', 'w3.jpg'] }
   ];
   const seasonModal = document.getElementById('seasonModal');
   const seasonBanner = document.getElementById('seasonBanner');
